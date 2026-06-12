@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manish Adhikari — BIM Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a3320;
+    --green-mid: #2d5436;
+    --green-accent: #4a8c5c;
+    --green-light: #a8d4b4;
+    --green-pale: #e8f4ec;
+    --off-white: #f7f6f2;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --text-light: #8a8a8a;
+    --border: #e0ddd6;
+    --white: #ffffff;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,246,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--green-dark); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--green-dark);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(74,140,92,0.18) 0%, transparent 60%);
+  }
+  .hero-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; gap: 3rem;
+    position: relative; z-index: 1;
+  }
+  .avatar-wrap {
+    flex-shrink: 0;
+    width: 110px; height: 110px; border-radius: 50%;
+    background: var(--green-mid);
+    border: 3px solid var(--green-accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--green-light);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px; font-weight: 400;
+    color: #fff; line-height: 1.2; margin-bottom: 6px;
+  }
+  .hero .role { font-size: 15px; color: var(--green-light); margin-bottom: 14px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .badge {
+    font-size: 12px; padding: 4px 12px; border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--green-light);
+  }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  .contact-links a {
+    font-size: 13px; color: #a8c8b0; text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .contact-links a:hover { color: #fff; }
+  .contact-links svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  /* MAIN CONTENT */
+  main { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+  section { margin-bottom: 3.5rem; }
+
+  .sec-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--green-accent);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ABOUT */
+  .about-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+  }
+  .about-card p { color: var(--text-muted); margin-bottom: 12px; line-height: 1.75; }
+  .about-card blockquote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; color: var(--green-accent);
+    border-left: 3px solid var(--green-accent);
+    padding-left: 1rem; margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* METRICS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 1.5rem;
+  }
+  .metric {
+    background: var(--green-pale);
+    border: 1px solid #c8e4d0;
+    border-radius: var(--radius);
+    padding: 1.25rem 1rem; text-align: center;
+  }
+  .metric .val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--green-dark); display: block;
+  }
+  .metric .lbl { font-size: 12px; color: var(--green-accent); margin-top: 3px; display: block; }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+  }
+  .card-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--green-pale); border: 1px solid #c8e4d0;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .card-icon svg { width: 20px; height: 20px; stroke: var(--green-accent); fill: none; stroke-width: 1.8; }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .card .card-sub { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+  .card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 5px;
+    background: var(--off-white); color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .skill-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem; text-align: center;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .skill-item:hover { border-color: var(--green-accent); transform: translateY(-2px); }
+  .skill-icon {
+    width: 36px; height: 36px; margin: 0 auto 8px;
+    background: var(--green-pale); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .skill-icon svg { width: 18px; height: 18px; stroke: var(--green-accent); fill: none; stroke-width: 1.8; }
+  .skill-item span { font-size: 13px; font-weight: 500; display: block; color: var(--text); }
+  .skill-item small { font-size: 11px; color: var(--text-light); margin-top: 2px; display: block; }
+
+  /* ISO STAGES */
+  .stages { display: flex; flex-direction: column; gap: 0; }
+  .stage {
+    display: flex; gap: 0; align-items: stretch;
+    border-bottom: 1px solid var(--border);
+  }
+  .stage:last-child { border-bottom: none; }
+  .stage-num-wrap {
+    flex-shrink: 0; width: 72px;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .stage-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; color: var(--green-dark);
+  }
+  .stage-content { padding: 1rem 1.25rem; flex: 1; }
+  .stage-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .stage-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+  .stage-outcome { font-size: 11px; color: var(--green-accent); margin-top: 4px; font-weight: 500; }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+  .tool-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem; text-align: center;
+  }
+  .tool-card .tool-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .tool-card .tool-use { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+  .tool-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green-accent); margin: 0 auto 8px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--green-dark);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem; text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: #fff; font-weight: 400; margin-bottom: 8px;
+  }
+  .cta-section p { color: var(--green-light); font-size: 14px; margin-bottom: 1.5rem; }
+  .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn-primary {
+    background: var(--green-accent); color: #fff;
+    padding: 10px 24px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #3d7a4e; }
+  .btn-outline {
+    background: transparent; color: var(--green-light);
+    padding: 10px 24px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; color: #fff; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--text-light);
+    border-top: 1px solid var(--border);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero-inner { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 30px; }
+    .hero-badges, .contact-links { justify-content: center; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    main { padding: 2rem 1rem 4rem; }
+    .stage-num-wrap { width: 52px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">MA</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrap">MA</div>
+    <div>
+      <h1>Manish Adhikari</h1>
+      <p class="role">BIM Engineer &nbsp;·&nbsp; Civil Engineering &nbsp;·&nbsp; Vellore, Tamil Nadu</p>
+      <div class="hero-badges">
+        <span class="badge">Novatr Certified BIM Engineer</span>
+        <span class="badge">ISO 19650</span>
+        <span class="badge">B.E. Civil Engineering</span>
+      </div>
+      <div class="contact-links">
+        <a href="tel:+919894043155">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 13.35 19.79 19.79 0 012 4.73 2 2 0 013.99 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 10.91a16 16 0 006 6l1.77-1.77a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91-9894043155
+        </a>
+        <a href="mailto:manishadhikari2002@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          manishadhikari2002@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/manishadhikari2002" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/manishadhikari2002
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="sec-label">About me</p>
+    <div class="about-card">
+      <p>A certified BIM Engineer from Vellore, Tamil Nadu, with a Bachelor's degree in Civil Engineering. My BIM journey began with a strong interest in its ability to blend technical precision with creativity, which led me to achieve certification from Novatr.</p>
+      <p>BIM Engineering allows me to apply my civil engineering background while exploring new ways to innovate in infrastructure. I'm excited to bring my skills to the table, learn from others in the field, and work together to create infrastructure that not only meets today's needs but also paves the way for future progress.</p>
+      <blockquote>"The road to success is always under construction."</blockquote>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="project">
+    <p class="sec-label">Featured project</p>
+    <div class="metrics-grid">
+      <div class="metric"><span class="val">15 km</span><span class="lbl">Viaduct length</span></div>
+      <div class="metric"><span class="val">6</span><span class="lbl">Metro stations</span></div>
+      <div class="metric"><span class="val">11,500 m²</span><span class="lbl">Station floor area</span></div>
+      <div class="metric"><span class="val">LOD 350</span><span class="lbl">Level of detail</span></div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <h3>Jakarta MRT Project</h3>
+        <p class="card-sub">Senayan → Pancoran, South Jakarta, Indonesia</p>
+        <p>Designing LRT train stations and MRT viaduct bridge. Responsible for Station 04 (Zone L-04) — full viaduct, pile, pile cap, pier and pier cap modelling along the complete zone length. Appointed by Ministry of Public Works &amp; Housing, Indonesia.</p>
+        <div class="tags">
+          <span class="tag">Civil 3D</span>
+          <span class="tag">Revit</span>
+          <span class="tag">Navisworks</span>
+          <span class="tag">Primavera P6</span>
+          <span class="tag">Trimble Connect</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 20h20M6 20V10l6-7 6 7v10M10 20v-5h4v5"/></svg>
+        </div>
+        <h3>Modelling scope</h3>
+        <p class="card-sub">Structural BIM at LOD 350</p>
+        <p>Viaduct, pile, pile cap, pier and pier cap modelled using Revit Family tool. 6 family types created with parametric dimensions and IFC export capability. Concourse, platform, and roof level plans produced at 1:250 scale.</p>
+        <div class="tags">
+          <span class="tag">Revit Family</span>
+          <span class="tag">IFC Export</span>
+          <span class="tag">Rebar Detail</span>
+          <span class="tag">Sheet Documentation</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Clash detection &amp; resolution</h3>
+        <p class="card-sub">Navisworks multi-discipline coordination</p>
+        <p>Created clash detection matrix with 4 test sets (T01–T04) covering STR–STR, STR–ARC, and MEP–MEP disciplines. Total 1,989 clashes detected; resolved via Switchback feature back to Revit model.</p>
+        <div class="tags">
+          <span class="tag">Clash Matrix</span>
+          <span class="tag">6 Search Sets</span>
+          <span class="tag">Switchback</span>
+          <span class="tag">Clash Report</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>4D simulation &amp; 5D quantification</h3>
+        <p class="card-sub">Primavera P6 + Navisworks Timeliner</p>
+        <p>Construction schedule imported into Navisworks Timeliner. Planned vs actual date simulation run. Quantity data extracted for all structural members via material takeoff, exported to Excel for cost analysis.</p>
+        <div class="tags">
+          <span class="tag">Timeliner</span>
+          <span class="tag">Primavera P6</span>
+          <span class="tag">Quantity Takeoff</span>
+          <span class="tag">Excel Export</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="sec-label">BIM competencies</p>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <span>3D Modelling</span><small>Revit · Civil 3D</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <span>ISO 19650</span><small>Stages 00–08</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <span>Clash detection</span><small>Navisworks</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <span>4D simulation</span><small>Timeliner · P6</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <span>5D quantification</span><small>Takeoff workbook</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <span>Sheet docs</span><small>Plans · Sections</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+        <span>Model coordination</span><small>Federated model</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+        <span>CDE</span><small>Trimble Connect</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <span>Scheduling</span><small>Primavera P6</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <span>Rebar detailing</span><small>Revit Rebar</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <span>Viaduct alignment</span><small>Civil 3D</small>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <span>Revit families</span><small>Custom parametric</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISO WORKFLOW -->
+  <section id="workflow">
+    <p class="sec-label">ISO 19650 workflow</p>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div class="stages">
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">00</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Client brief</p>
+            <p class="stage-desc">Understand problem statement and identify stakeholders.</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">01</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Assessment &amp; need</p>
+            <p class="stage-desc">Assemble project team; define structure, roles and responsibilities.</p>
+            <p class="stage-outcome">Deliverables: OIR, PIR, AIR, PIP &nbsp;·&nbsp; Outcomes: BEP, EIR</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">02</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Invitation to tender</p>
+            <p class="stage-desc">Tender documents created by appointing party for project bids.</p>
+            <p class="stage-outcome">Deliverables: EIR &nbsp;·&nbsp; Outcomes: AIR</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">03</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Tender response</p>
+            <p class="stage-desc">Lead appointed party is selected for further steps.</p>
+            <p class="stage-outcome">Deliverables: Pre-appointment BEP &amp; BIM Tender Response &nbsp;·&nbsp; Outcomes: BEP, MIDP, AIR</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">04</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Appointment</p>
+            <p class="stage-desc">Lead appointed party decides and appoints individual contracting parties.</p>
+            <p class="stage-outcome">Outcomes: Surface modelling in Civil 3D &amp; viaduct alignment</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">05</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Mobilisation</p>
+            <p class="stage-desc">Appointed party works on the project based on data from stages 01–04.</p>
+            <p class="stage-outcome">Deliverables: LOD 300, coordinated model, multi-design revisions &nbsp;·&nbsp; Outcomes: Super/substructure &amp; viaduct modelling</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">06</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Collaborative production of information</p>
+            <p class="stage-desc">Coordinate models across disciplines &amp; ensure compliance with ISO standards.</p>
+            <p class="stage-outcome">Outcomes: GA drawings, sections, elevations, inter-disciplinary clash check</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">07</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Information model delivery</p>
+            <p class="stage-desc">Transition from construction to asset management.</p>
+            <p class="stage-outcome">Outcomes: LOD 400, 4D–5D BIM simulation, quantity material take-off</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-num-wrap"><span class="stage-num">08</span></div>
+          <div class="stage-content">
+            <p class="stage-title">Project close-out</p>
+            <p class="stage-desc">Finalize deliverables &amp; conduct quality checks for handover.</p>
+            <p class="stage-outcome">Outcomes: LOD 500, asset information model, as-built drawings</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section>
+    <p class="sec-label">Software &amp; tools</p>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-dot"></div><p class="tool-name">Autodesk Revit</p><p class="tool-use">Structural modelling</p></div>
+      <div class="tool-card"><div class="tool-dot"></div><p class="tool-name">Civil 3D</p><p class="tool-use">Alignment &amp; surface</p></div>
+      <div class="tool-card"><div class="tool-dot"></div><p class="tool-name">Navisworks</p><p class="tool-use">Clash &amp; simulation</p></div>
+      <div class="tool-card"><div class="tool-dot"></div><p class="tool-name">Primavera P6</p><p class="tool-use">Scheduling</p></div>
+      <div class="tool-card"><div class="tool-dot"></div><p class="tool-name">Trimble Connect</p><p class="tool-use">CDE &amp; collaboration</p></div>
+      <div class="tool-card"><div class="tool-dot"></div><p class="tool-name">AutoCAD</p><p class="tool-use">2D documentation</p></div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section id="contact">
+    <div class="cta-section">
+      <h2>Let's build something together</h2>
+      <p>Open to BIM Engineer, Revit Modeller, and infrastructure project roles.</p>
+      <div class="cta-buttons">
+        <a class="btn-primary" href="mailto:manishadhikari2002@gmail.com">Send an email</a>
+        <a class="btn-outline" href="https://www.linkedin.com/in/manishadhikari2002" target="_blank" rel="noopener">View LinkedIn</a>
+        <a class="btn-outline" href="tel:+919894043155">Call +91-9894043155</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Manish Adhikari &nbsp;·&nbsp; BIM Engineer &nbsp;·&nbsp; Vellore, Tamil Nadu</p>
+</footer>
+
+</body>
+</html>
